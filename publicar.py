@@ -55,6 +55,8 @@ def url_midia(arquivo):
 # ------------------------------------------------------------------ Instagram
 
 def publicar_instagram(post):
+    if post.get("tipo") == "story":
+        return publicar_instagram_story(post)
     if post.get("tipo") == "reel":
         return publicar_instagram_reel(post)
     ig = env("IG_USER_ID")
@@ -106,6 +108,8 @@ def publicar_instagram(post):
 # ------------------------------------------------------------------ Facebook
 
 def publicar_facebook(post):
+    if post.get("tipo") == "story":
+        raise RuntimeError("story: so Instagram")
     if post.get("tipo") == "reel":
         return publicar_facebook_reel(post)
     page = env("FB_PAGE_ID")
@@ -231,6 +235,8 @@ def _li_subir_imagem(owner_urn, arquivo):
 
 
 def publicar_linkedin(post, owner_urn):
+    if post.get("tipo") == "story":
+        raise RuntimeError("story: so Instagram")
     if post.get("tipo") == "reel":
         return publicar_linkedin_video(post, owner_urn)
     texto = post["legendas"]["linkedin"]
@@ -308,6 +314,36 @@ def publicar_instagram_reel(post, publicar=True):
     r = _exigir(requests.post(f"{GRAPH_REEL}/{ig}/media_publish",
                               data={"creation_id": container, "access_token": tok}, timeout=120),
                 "Instagram (publicar reel)")
+    return {"id": r.json().get("id"), "permalink": None}
+
+
+def publicar_instagram_story(post, publicar=True):
+    """Story (imagem ou video). A API nao aceita adesivos (link, enquete, perguntas)."""
+    ig = env("IG_USER_ID")
+    tok = env("META_TOKEN")
+    arq = post["midia"][0]
+    dados = {"media_type": "STORIES", "access_token": tok}
+    dados["video_url" if arq.lower().endswith(".mp4") else "image_url"] = url_midia(arq)
+    if post.get("ia"):
+        dados["is_ai_generated"] = "true"
+    container = _exigir(requests.post(f"{GRAPH_REEL}/{ig}/media", data=dados, timeout=120),
+                        "Instagram (criar story)").json()["id"]
+    for _ in range(30):
+        s = requests.get(f"{GRAPH_REEL}/{container}",
+                         params={"fields": "status_code,status", "access_token": tok}, timeout=30)
+        estado = s.json().get("status_code", "")
+        if estado == "FINISHED":
+            break
+        if estado in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram recusou o story: {s.text[:400]}")
+        time.sleep(10)
+    else:
+        raise RuntimeError(f"Instagram nao terminou de processar o story em 5 min: {s.text[:300]}")
+    if not publicar:
+        return {"id": container, "ensaio": "processado, nao publicado"}
+    r = _exigir(requests.post(f"{GRAPH_REEL}/{ig}/media_publish",
+                              data={"creation_id": container, "access_token": tok}, timeout=120),
+                "Instagram (publicar story)")
     return {"id": r.json().get("id"), "permalink": None}
 
 
@@ -418,7 +454,8 @@ def ensaiar(arquivo):
     for m in r.json().get("data", []):
         log(f"  {m.get('timestamp')} {m.get('media_product_type')} | {(m.get('caption') or '')[:60]!r}")
     falhas = 0
-    testes = {"instagram": lambda: publicar_instagram_reel(post, publicar=False),
+    ig_fn = publicar_instagram_story if post.get("tipo") == "story" else publicar_instagram_reel
+    testes = {"instagram": lambda: ig_fn(post, publicar=False),
               "facebook": lambda: publicar_facebook_reel(post, publicar=False),
               "linkedin_perfil": lambda: publicar_linkedin_video(post, li_person_urn(), publicar=False)}
     for destino in post["destinos"]:

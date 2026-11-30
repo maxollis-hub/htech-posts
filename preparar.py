@@ -120,6 +120,41 @@ def preparar_reel(caminho: Path, post: dict, pid: str):
     print(f"  ia     rotulo de conteudo de IA: {'SIM' if post.get('ia') else 'nao'}")
 
 
+def preparar_story(caminho: Path, post: dict, pid: str):
+    MIDIA.mkdir(exist_ok=True)
+    if post.get("story_origem"):
+        origem = (PROJETO / post["story_origem"]).resolve()
+        if not origem.exists():
+            erro(f"{pid}: arquivo nao encontrado: {post['story_origem']}")
+            return
+        video = origem.suffix.lower() == ".mp4"
+        nome = f"{pid.lower()}.{'mp4' if video else 'jpg'}"
+        if video:
+            shutil.copy2(origem, MIDIA / nome)
+        else:
+            converter(origem, MIDIA / nome)
+        post["midia"] = [nome]
+        post.pop("story_origem")
+        caminho.write_text(json.dumps(post, indent=2, ensure_ascii=False), encoding="utf-8")
+    if not post.get("midia") or not (MIDIA / post["midia"][0]).exists():
+        erro(f"{pid}: story sem midia preparada")
+        return
+    arq = MIDIA / post["midia"][0]
+    if arq.suffix == ".mp4":
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size", "-of", "json",
+                            str(arq)], capture_output=True, text=True)
+        d = json.loads(r.stdout)["format"]
+        if not 3 <= float(d["duration"]) <= 60 or int(d["size"]) >= 95 * 1024 * 1024:
+            erro(f"{pid}: story em video precisa ter de 3 a 60 s e menos de 95 MB")
+        print(f"  story  video {float(d['duration']):.1f} s")
+    else:
+        w, h = Image.open(arq).size
+        if abs(w / h - 9 / 16) > 0.01:
+            aviso(f"{pid}: story {w}x{h} fora de 9:16")
+        print(f"  story  imagem {w}x{h}")
+    print(f"  ia     rotulo de conteudo de IA: {'SIM' if post.get('ia') else 'nao'}")
+
+
 def preparar_post(caminho: Path):
     post = json.loads(caminho.read_text(encoding="utf-8"))
     pid = post.get("id", caminho.stem)
@@ -154,6 +189,13 @@ def preparar_post(caminho: Path):
     if "linkedin_pagina" in post.get("destinos", []):
         aviso(f"{pid}: destino linkedin_pagina exige a aprovacao da Community Management API — "
               "se ainda nao saiu, este destino vai falhar e o post fica na fila")
+
+    # ---- story (30/11/2026): so Instagram, sem legenda
+    if post.get("tipo") == "story":
+        if post.get("destinos") != ["instagram"]:
+            erro(f"{pid}: story sai so no instagram")
+        preparar_story(caminho, post, pid)
+        return
 
     # ---- legendas
     # as redes nao renderizam markdown: "**" saiu literal no P13–P15 (set/2026)

@@ -147,3 +147,8 @@ python preparar.py --push
 Só entra peça aprovada em `revisao-status.json`. Para testar sem publicar:
 `python fila_reel.py AV03 --ensaio --ia`, `preparar.py --push` e
 `gh workflow run ensaio-reel.yml -R maxollis-hub/htech-posts -f peca=AV03.json`.
+
+### Stories (desde 30/11/2026)
+`python fila_reel.py AV03 2027-01-06T12:00:00 --story --ia` (vídeo `AV03-story.mp4`) ou `KS4 ... --story --ia`
+(`KS4_tela1.jpg`). Só Instagram. **A API não aceita adesivos**: story com enquete, caixa de perguntas ou adesivo
+de link continua manual.
