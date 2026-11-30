@@ -454,10 +454,18 @@ def ensaiar(arquivo):
     for m in r.json().get("data", []):
         log(f"  {m.get('timestamp')} {m.get('media_product_type')} | {(m.get('caption') or '')[:60]!r}")
     falhas = 0
+
+    def pessoal():
+        def testar(urn):
+            log(f"  conta pessoal: {nome_linkedin()}")
+            return publicar_linkedin_video(post, urn, publicar=False)
+        return no_perfil_pessoal(testar)
+
     ig_fn = publicar_instagram_story if post.get("tipo") == "story" else publicar_instagram_reel
     testes = {"instagram": lambda: ig_fn(post, publicar=False),
               "facebook": lambda: publicar_facebook_reel(post, publicar=False),
-              "linkedin_perfil": lambda: publicar_linkedin_video(post, li_person_urn(), publicar=False)}
+              "linkedin_perfil": lambda: publicar_linkedin_video(post, li_person_urn(), publicar=False),
+              "linkedin_pessoal": pessoal}
     for destino in post["destinos"]:
         try:
             log(f"  ENSAIO OK  {destino}: {testes[destino]()}")
@@ -468,6 +476,40 @@ def ensaiar(arquivo):
         sys.exit(1)
 
 
+# ------------------------------------------------------------------ segundo perfil (pessoal do Max)
+
+def no_perfil_pessoal(funcao):
+    """Executa funcao(urn) com o token do perfil pessoal (secret LI_TOKEN_PESSOAL).
+
+    Trava: se os dois tokens apontarem para a mesma conta, nao publica (sairia em dobro).
+    """
+    pessoal = env("LI_TOKEN_PESSOAL")
+    empresa = li_person_urn()
+    antes = {k: os.environ.get(k) for k in ("LI_TOKEN", "LI_PERSON_URN")}
+    try:
+        os.environ["LI_TOKEN"] = pessoal
+        os.environ["LI_PERSON_URN"] = ""
+        li_person_urn._cache = None
+        urn = li_person_urn()
+        if urn == empresa:
+            raise RuntimeError("LI_TOKEN_PESSOAL e da mesma conta do LI_TOKEN; gerar logado no perfil pessoal")
+        return funcao(urn)
+    finally:
+        for k, v in antes.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+        li_person_urn._cache = None
+
+
+def nome_linkedin():
+    r = requests.get(f"{LI}/v2/userinfo", headers={"Authorization": f"Bearer {env('LI_TOKEN')}"}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+    return r.json().get("name")
+
+
 # ------------------------------------------------------------------ orquestrador
 
 DESTINOS = {
@@ -475,6 +517,7 @@ DESTINOS = {
     "facebook": lambda p: publicar_facebook(p),
     "linkedin_perfil": lambda p: publicar_linkedin(p, li_person_urn()),
     "linkedin_pagina": lambda p: publicar_linkedin(p, env("LI_ORG_URN")),
+    "linkedin_pessoal": lambda p: no_perfil_pessoal(lambda urn: publicar_linkedin(p, urn)),
 }
 
 
@@ -539,6 +582,13 @@ def checar():
         print(f"   OK  versao de API ativa: {li_versao()}")
     except Exception as e:
         ok = False; print(f"   ERRO {e}")
+
+    if os.environ.get("LI_TOKEN_PESSOAL", "").strip():
+        print("== LinkedIn (perfil pessoal) ==")
+        try:
+            print(f"   OK  {no_perfil_pessoal(lambda urn: nome_linkedin())}")
+        except Exception as e:
+            ok = False; print(f"   ERRO {e}")
 
     print()
     print("todos os canais respondendo" if ok else "ALGUM CANAL FALHOU — ver acima")

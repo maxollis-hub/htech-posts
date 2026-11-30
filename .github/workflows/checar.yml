@@ -18,4 +18,5 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           LI_TOKEN:   ${{ secrets.LI_TOKEN }}
+          LI_TOKEN_PESSOAL: ${{ secrets.LI_TOKEN_PESSOAL }}
         run: python publicar.py --checar

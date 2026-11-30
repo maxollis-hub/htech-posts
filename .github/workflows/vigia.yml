@@ -35,6 +35,7 @@ jobs:
           WA_TEMPLATE:         ${{ secrets.WA_TEMPLATE }}
           WA_TEMPLATE_LANG:    ${{ secrets.WA_TEMPLATE_LANG }}
           LI_TOKEN_VALIDO_ATE: "2027-01-29"
+          LI_TOKEN_PESSOAL_VALIDO_ATE: ""
         run: |
           if [ "${{ github.event.schedule }}" = "50 10 * * 1" ] || [ "${{ inputs.modo }}" = "semanal" ]; then
             python vigia.py --semanal

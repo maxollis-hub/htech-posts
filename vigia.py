@@ -227,6 +227,15 @@ def main():
         except ValueError:
             pass
 
+    venc_p = os.environ.get("LI_TOKEN_PESSOAL_VALIDO_ATE", "").strip()
+    if venc_p:
+        try:
+            dias = (dt.date.fromisoformat(venc_p) - agora.date()).days
+            if dias <= 15:
+                problemas.append(f"o token do LinkedIn PESSOAL vence em {dias} dia(s) ({venc_p}) — renovar")
+        except ValueError:
+            pass
+
     # ---- monta o texto
     linhas = ["*HTECH — vigia da publicacao*", f"{agora:%d/%m/%Y %H:%M}", ""]
     if problemas:

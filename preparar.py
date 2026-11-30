@@ -37,7 +37,7 @@ MIDIA = RAIZ / "midia"
 TZ = dt.timezone(dt.timedelta(hours=-3))
 
 LIMITES = {"instagram": 2200, "facebook": 16192, "linkedin": 3000}
-DESTINOS_VALIDOS = {"instagram", "facebook", "linkedin_perfil", "linkedin_pagina"}
+DESTINOS_VALIDOS = {"instagram", "facebook", "linkedin_perfil", "linkedin_pagina", "linkedin_pessoal"}
 
 erros, avisos = [], []
 
@@ -263,7 +263,7 @@ def preparar_post(caminho: Path):
 
 CLONE = Path.home() / "htech-posts"
 CONFIG_REPO = RAIZ / "repo.json"
-COPIAR = ["publicar.py", "preparar.py", "credenciais.py", "secrets_github.py",
+COPIAR = ["publicar.py", "preparar.py", "vigia.py", "credenciais.py", "secrets_github.py",
            "requirements.txt", ".github", "fila", "midia"]
 
 
