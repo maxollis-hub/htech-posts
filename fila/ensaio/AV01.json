@@ -1,0 +1,20 @@
+{
+  "id": "AV01",
+  "tipo": "reel",
+  "titulo": "av01 conheca a htech",
+  "quando": "2099-01-01T00:00:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Parada que se repete tem causa.\nA HTECH diagnostica, especifica o componente para o processo real e ajuda a decidir: reparar, trocar ou respecificar. Atendemos as marcas que representamos e reparamos equipamentos multimarcas.\nMande a foto da etiqueta no WhatsApp (link na bio).\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais",
+    "linkedin": "Parada que se repete tem causa.\nA HTECH diagnostica, especifica o componente para o processo real e ajuda a decidir: reparar, trocar ou respecificar. Atendemos as marcas que representamos e reparamos equipamentos multimarcas.\nMande a foto da etiqueta no WhatsApp (link na bio).\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "av01-reel.mp4"
+  ],
+  "capa": "av01-capa.jpg"
+}

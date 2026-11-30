@@ -54,6 +54,8 @@ def url_midia(arquivo):
 # ------------------------------------------------------------------ Instagram
 
 def publicar_instagram(post):
+    if post.get("tipo") == "reel":
+        return publicar_instagram_reel(post)
     ig = env("IG_USER_ID")
     tok = env("META_TOKEN")
     arquivos = post["midia"]
@@ -103,6 +105,8 @@ def publicar_instagram(post):
 # ------------------------------------------------------------------ Facebook
 
 def publicar_facebook(post):
+    if post.get("tipo") == "reel":
+        return publicar_facebook_reel(post)
     page = env("FB_PAGE_ID")
     tok = env("META_TOKEN")
     legenda = post["legendas"].get("facebook") or post["legendas"]["instagram"]
@@ -217,6 +221,8 @@ def _li_subir_imagem(owner_urn, arquivo):
 
 
 def publicar_linkedin(post, owner_urn):
+    if post.get("tipo") == "reel":
+        return publicar_linkedin_video(post, owner_urn)
     texto = post["legendas"]["linkedin"]
     arquivos = post["midia"]
 
@@ -244,6 +250,175 @@ def publicar_linkedin(post, owner_urn):
     if r.status_code not in (200, 201):
         raise RuntimeError(f"LinkedIn recusou: {r.status_code} {r.text[:400]}")
     return {"id": r.headers.get("x-restli-id") or r.headers.get("X-RestLi-Id")}
+
+
+# ------------------------------------------------------------------ Reels / video (30/11/2026)
+# post["tipo"] == "reel": midia = [video.mp4], capa = capa.jpg (opcional), ia = true marca o
+# rotulo de conteudo de IA (Instagram e Facebook; o LinkedIn nao tem esse campo na API).
+# publicar=False e o ensaio: sobe e processa o video, mas NAO publica nada.
+
+GRAPH_REEL = "https://graph.facebook.com/v27.0"
+RUPLOAD_FB = "https://rupload.facebook.com/video-upload/v27.0"
+
+
+def _exigir(r, onde):
+    if r.status_code not in (200, 201):
+        raise RuntimeError(f"{onde}: {r.status_code} {r.text[:400]}")
+    return r
+
+
+def publicar_instagram_reel(post, publicar=True):
+    ig = env("IG_USER_ID")
+    tok = env("META_TOKEN")
+    dados = {"media_type": "REELS", "video_url": url_midia(post["midia"][0]),
+             "caption": post["legendas"]["instagram"], "share_to_feed": "true",
+             "access_token": tok}
+    if post.get("capa"):
+        dados["cover_url"] = url_midia(post["capa"])
+    if post.get("ia"):
+        dados["is_ai_generated"] = "true"
+    container = _exigir(requests.post(f"{GRAPH_REEL}/{ig}/media", data=dados, timeout=120),
+                        "Instagram (criar reel)").json()["id"]
+
+    # video demora: ate 5 min. Sem FINISHED nao publica (a proxima rodada tenta de novo)
+    for _ in range(30):
+        s = requests.get(f"{GRAPH_REEL}/{container}",
+                         params={"fields": "status_code,status", "access_token": tok}, timeout=30)
+        estado = s.json().get("status_code", "")
+        if estado == "FINISHED":
+            break
+        if estado in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram recusou o video: {s.text[:400]}")
+        time.sleep(10)
+    else:
+        raise RuntimeError(f"Instagram nao terminou de processar o video em 5 min: {s.text[:300]}")
+    if not publicar:
+        return {"id": container, "ensaio": "processado, nao publicado"}
+
+    r = _exigir(requests.post(f"{GRAPH_REEL}/{ig}/media_publish",
+                              data={"creation_id": container, "access_token": tok}, timeout=120),
+                "Instagram (publicar reel)")
+    return {"id": r.json().get("id"), "permalink": None}
+
+
+def publicar_facebook_reel(post, publicar=True):
+    page = env("FB_PAGE_ID")
+    tok = env("META_TOKEN")
+    caminho = RAIZ / "midia" / post["midia"][0]
+    ini = _exigir(requests.post(f"{GRAPH_REEL}/{page}/video_reels",
+                                json={"upload_phase": "start", "access_token": tok}, timeout=60),
+                  "Facebook (iniciar reel)").json()
+    vid = ini["video_id"]
+    up = _exigir(requests.post(ini.get("upload_url") or f"{RUPLOAD_FB}/{vid}",
+                               headers={"Authorization": f"OAuth {tok}", "offset": "0",
+                                        "file_size": str(caminho.stat().st_size)},
+                               data=caminho.read_bytes(), timeout=600),
+                 "Facebook (enviar video)")
+    if not up.json().get("success"):
+        raise RuntimeError(f"Facebook nao confirmou o envio: {up.text[:300]}")
+    if not publicar:
+        return {"id": vid, "ensaio": "enviado, nao publicado"}
+
+    dados = {"video_id": vid, "upload_phase": "finish", "video_state": "PUBLISHED",
+             "description": post["legendas"].get("facebook") or post["legendas"]["instagram"],
+             "access_token": tok}
+    if post.get("ia"):
+        dados["is_ai_generated"] = "true"
+    _exigir(requests.post(f"{GRAPH_REEL}/{page}/video_reels", data=dados, timeout=120),
+            "Facebook (publicar reel)")
+
+    # depois do "finish" so ha erro se o proprio Facebook disser; demora nao e falha (evita repetir)
+    for _ in range(30):
+        s = requests.get(f"{GRAPH_REEL}/{vid}",
+                         params={"fields": "status", "access_token": tok}, timeout=30).json()
+        st = s.get("status", {})
+        if st.get("video_status") in ("error", "upload_failed"):
+            raise RuntimeError(f"Facebook falhou ao processar o reel: {json.dumps(st)[:400]}")
+        if st.get("publishing_phase", {}).get("status") == "completed":
+            break
+        time.sleep(10)
+    else:
+        log("  aviso: Facebook ainda processando o reel; conferir na pagina")
+    return {"id": vid}
+
+
+def publicar_linkedin_video(post, owner_urn, publicar=True):
+    caminho = RAIZ / "midia" / post["midia"][0]
+    dados = caminho.read_bytes()
+    r = _exigir(requests.post(f"{LI}/rest/videos?action=initializeUpload", headers=_li_headers(),
+                              json={"initializeUploadRequest": {
+                                  "owner": owner_urn, "fileSizeBytes": len(dados),
+                                  "uploadCaptions": False, "uploadThumbnail": bool(post.get("capa"))}},
+                              timeout=60), "LinkedIn (iniciar video)")
+    v = r.json()["value"]
+    etags = []
+    for parte in v["uploadInstructions"]:
+        up = _exigir(requests.put(parte["uploadUrl"],
+                                  data=dados[parte["firstByte"]:parte["lastByte"] + 1],
+                                  headers={"Content-Type": "application/octet-stream"}, timeout=300),
+                     "LinkedIn (enviar parte do video)")
+        etags.append(up.headers.get("etag", "").strip('"'))
+    if post.get("capa") and v.get("thumbnailUploadUrl"):
+        _exigir(requests.put(v["thumbnailUploadUrl"], data=(RAIZ / "midia" / post["capa"]).read_bytes(),
+                             headers={"Authorization": f"Bearer {env('LI_TOKEN')}",
+                                      "media-type-family": "STILLIMAGE",
+                                      "Content-Type": "application/octet-stream"}, timeout=120),
+                "LinkedIn (enviar capa)")
+    _exigir(requests.post(f"{LI}/rest/videos?action=finalizeUpload", headers=_li_headers(),
+                          json={"finalizeUploadRequest": {"video": v["video"],
+                                                          "uploadToken": v.get("uploadToken", ""),
+                                                          "uploadedPartIds": etags}}, timeout=120),
+            "LinkedIn (finalizar video)")
+    urn = v["video"]
+    for _ in range(30):
+        s = requests.get(f"{LI}/rest/videos/{urn.replace(':', '%3A')}", headers=_li_headers(), timeout=30)
+        estado = s.json().get("status", "") if s.status_code == 200 else ""
+        if estado == "AVAILABLE":
+            break
+        if estado == "PROCESSING_FAILED":
+            raise RuntimeError(f"LinkedIn falhou ao processar o video: {s.text[:300]}")
+        time.sleep(10)
+    else:
+        raise RuntimeError(f"LinkedIn nao liberou o video em 5 min: {s.status_code} {s.text[:300]}")
+    if not publicar:
+        return {"id": urn, "ensaio": "processado, nao publicado"}
+
+    corpo = {
+        "author": owner_urn,
+        "commentary": post["legendas"]["linkedin"],
+        "visibility": "PUBLIC",
+        "distribution": {"feedDistribution": "MAIN_FEED",
+                         "targetEntities": [], "thirdPartyDistributionChannels": []},
+        "content": {"media": {"id": urn, "title": post.get("titulo", "")[:200]}},
+        "lifecycleState": "PUBLISHED",
+        "isReshareDisabledByAuthor": False,
+    }
+    r = _exigir(requests.post(f"{LI}/rest/posts", headers=_li_headers(), json=corpo, timeout=120),
+                "LinkedIn (publicar video)")
+    return {"id": r.headers.get("x-restli-id") or r.headers.get("X-RestLi-Id")}
+
+
+def ensaiar(arquivo):
+    """Testa o caminho do reel com as credenciais reais, SEM publicar."""
+    post = json.loads(Path(arquivo).read_text(encoding="utf-8"))
+    r = requests.get(f"{GRAPH_REEL}/{env('IG_USER_ID')}/media",
+                     params={"fields": "timestamp,media_product_type,caption", "limit": 5,
+                             "access_token": env("META_TOKEN")}, timeout=30)
+    log("ultimas publicacoes do Instagram:")
+    for m in r.json().get("data", []):
+        log(f"  {m.get('timestamp')} {m.get('media_product_type')} | {(m.get('caption') or '')[:60]!r}")
+    falhas = 0
+    testes = {"instagram": lambda: publicar_instagram_reel(post, publicar=False),
+              "facebook": lambda: publicar_facebook_reel(post, publicar=False),
+              "linkedin_perfil": lambda: publicar_linkedin_video(post, li_person_urn(), publicar=False)}
+    for destino in post["destinos"]:
+        try:
+            log(f"  ENSAIO OK  {destino}: {testes[destino]()}")
+        except Exception as e:
+            falhas += 1
+            log(f"  ENSAIO ERRO {destino}: {str(e)[:500]}")
+    if falhas:
+        sys.exit(1)
 
 
 # ------------------------------------------------------------------ orquestrador
@@ -327,6 +502,8 @@ def checar():
 def main():
     if "--checar" in sys.argv:
         checar(); return
+    if "--ensaio" in sys.argv:
+        ensaiar(sys.argv[sys.argv.index("--ensaio") + 1]); return
     somente_listar = "--listar" in sys.argv
     forcar = "--forcar" in sys.argv
     agora = dt.datetime.now(TZ)

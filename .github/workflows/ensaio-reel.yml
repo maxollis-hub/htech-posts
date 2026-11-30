@@ -1,0 +1,28 @@
+name: Ensaio de reel (nao publica)
+
+on:
+  workflow_dispatch:
+    inputs:
+      peca:
+        description: "arquivo em fila/ensaio/ (ex.: AV01.json)"
+        required: true
+
+jobs:
+  ensaio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Ensaiar sem publicar
+        env:
+          META_TOKEN:     ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID:     ${{ secrets.FB_PAGE_ID }}
+          IG_USER_ID:     ${{ secrets.IG_USER_ID }}
+          LI_TOKEN:       ${{ secrets.LI_TOKEN }}
+          LI_PERSON_URN:  ${{ secrets.LI_PERSON_URN }}
+          MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
+          PECA:           ${{ inputs.peca }}
+        run: python publicar.py --ensaio "fila/ensaio/$PECA"

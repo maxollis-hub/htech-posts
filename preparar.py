@@ -66,6 +66,60 @@ def converter(origem: Path, destino: Path):
     return img.size
 
 
+def conferir_video(pid, arq: Path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                        "stream=codec_type,codec_name,width,height,r_frame_rate:format=duration,size",
+                        "-of", "json", str(arq)], capture_output=True, text=True)
+    if r.returncode:
+        erro(f"{pid}: ffprobe nao leu o video: {r.stderr.strip()[:200]}")
+        return
+    d = json.loads(r.stdout)
+    v = next((s for s in d["streams"] if s["codec_type"] == "video"), None)
+    a = next((s for s in d["streams"] if s["codec_type"] == "audio"), None)
+    dur, tam = float(d["format"]["duration"]), int(d["format"]["size"])
+    num, den = v["r_frame_rate"].split("/")
+    fps = int(num) / int(den)
+    if not 3 <= dur <= 90:
+        erro(f"{pid}: video com {dur:.1f} s (Reels do Facebook aceitam de 3 a 90 s)")
+    if v["codec_name"] != "h264" or not a or a["codec_name"] != "aac":
+        erro(f"{pid}: use video H.264 com audio AAC")
+    if v["width"] * 16 != v["height"] * 9 or v["width"] < 540:
+        erro(f"{pid}: formato {v['width']}x{v['height']} (precisa ser 9:16, minimo 540x960)")
+    if not 24 <= fps <= 60:
+        erro(f"{pid}: {fps:.2f} quadros por segundo (aceito: 24 a 60)")
+    if tam >= 95 * 1024 * 1024:
+        erro(f"{pid}: video com {tam / 1048576:.0f} MB (limite do GitHub: 100 MB)")
+    print(f"  video  {v['width']}x{v['height']} {fps:.0f} fps {dur:.1f} s {tam / 1048576:.1f} MB")
+
+
+def preparar_reel(caminho: Path, post: dict, pid: str):
+    MIDIA.mkdir(exist_ok=True)
+    if post.get("video_origem"):
+        origem = (PROJETO / post["video_origem"]).resolve()
+        if not origem.exists():
+            erro(f"{pid}: video nao encontrado: {post['video_origem']}")
+            return
+        nome = f"{pid.lower()}-reel.mp4"
+        shutil.copy2(origem, MIDIA / nome)
+        post["midia"] = [nome]
+        post.pop("video_origem")
+        if post.get("capa_origem"):
+            capa = (PROJETO / post.pop("capa_origem")).resolve()
+            if not capa.exists():
+                erro(f"{pid}: capa nao encontrada: {capa}")
+                return
+            post["capa"] = f"{pid.lower()}-capa.jpg"
+            converter(capa, MIDIA / post["capa"])
+        caminho.write_text(json.dumps(post, indent=2, ensure_ascii=False), encoding="utf-8")
+    arquivos = list(post.get("midia") or []) + ([post["capa"]] if post.get("capa") else [])
+    faltando = [m for m in arquivos if not (MIDIA / m).exists()]
+    if not post.get("midia") or faltando:
+        erro(f"{pid}: reel sem midia preparada {faltando}")
+        return
+    conferir_video(pid, MIDIA / post["midia"][0])
+    print(f"  ia     rotulo de conteudo de IA: {'SIM' if post.get('ia') else 'nao'}")
+
+
 def preparar_post(caminho: Path):
     post = json.loads(caminho.read_text(encoding="utf-8"))
     pid = post.get("id", caminho.stem)
@@ -122,6 +176,11 @@ def preparar_post(caminho: Path):
             erro(f"{pid}: legenda de {chave} com {len(texto)} caracteres (limite {lim})")
         else:
             print(f"  texto  {chave}: {len(texto)} caracteres")
+
+    # ---- reel (30/11/2026): copia o video como esta e valida com ffprobe
+    if post.get("tipo") == "reel":
+        preparar_reel(caminho, post, pid)
+        return
 
     # ---- midia
     if post.get("midia") and not post.get("midia_origem"):
