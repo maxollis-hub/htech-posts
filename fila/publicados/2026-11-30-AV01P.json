@@ -13,5 +13,14 @@
   ],
   "tipo": "reel",
   "capa": "av01-capa.jpg",
-  "imediato": true
+  "imediato": true,
+  "resultado": {
+    "publicado_em": "2026-11-30T13:53:10.456338-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7533211609121386496"
+      }
+    }
+  }
 }
