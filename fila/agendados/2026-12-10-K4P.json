@@ -1,0 +1,20 @@
+{
+  "id": "K4P",
+  "titulo": "Cilindro elétrico: fuso de esferas ou de rosca?",
+  "quando": "2026-12-10T12:30:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "legendas": {
+    "linkedin": "Cilindro elétrico: o fuso de esferas e o de rosca não são intercambiáveis.\n\nO guia de seleção da Kollmorgen compara os dois:\n• Eficiência mecânica: rosca baixa (cerca de 40% com bucha de bronze); esferas alta (cerca de 90%).\n• Ciclo de trabalho: rosca no máximo 60%; esferas até 100%.\n• Sem energia: a rosca é autotravante; o fuso de esferas aciona de volta com facilidade, e o guia pede precauções, como freio elétrico ou contra-carga.\n• Folga: cresce com o desgaste na rosca; é constante nas esferas.\n• Velocidade: baixa na rosca; alta nas esferas.\n\nAs notas do catálogo também importam: empuxo e velocidade máximos não estão necessariamente disponíveis ao mesmo tempo, e o empuxo especificado é limite mecânico, não do motor.\n\nNa sua aplicação, o que acontece com a carga quando a energia cai?\n\nFonte: Kollmorgen, Electric Cylinder Selection Guide. Kollmorgen, marca representada pela HTECH.\n\n#automacaoindustrial #servomotor #engenhariadeautomacao #projetodemaquinas"
+  },
+  "midia": [
+    "k4-01.jpg",
+    "k4-02.jpg",
+    "k4-03.jpg",
+    "k4-04.jpg",
+    "k4-05.jpg",
+    "k4-06.jpg",
+    "k4-07.jpg"
+  ]
+}

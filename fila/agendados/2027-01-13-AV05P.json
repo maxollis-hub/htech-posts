@@ -1,0 +1,16 @@
+{
+  "id": "AV05P",
+  "titulo": "Servomotor aquecendo",
+  "quando": "2027-01-13T12:30:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "legendas": {
+    "linkedin": "Servo quente pede conta antes de troca: ciclo, inércia, torque eficaz (a média que o motor sente no ciclo) e ventilação. Fale com a HTECH (link na bio).\nMúsica: Upbeat Corporate, AtlasAudio (Pixabay).\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "av05-reel.mp4"
+  ],
+  "tipo": "reel",
+  "capa": "av05-capa.jpg"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "K7P",
+  "titulo": "O redutor sente o impacto que o motor não sente",
+  "quando": "2026-12-22T12:30:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "legendas": {
+    "linkedin": "O redutor sente o impacto que o motor não sente.\n\nO catálogo NORD G1000 explica a seleção do redutor assim:\n• O fator de serviço mínimo (fBmin) depende de três variáveis: horas de funcionamento por dia, frequência de comutação (partidas por hora) e grau de impacto A, B ou C.\n• No motor trifásico, impactos de torque de curta duração e ocasionais não precisam ser considerados na escolha da potência nominal. No redutor, influenciam significativamente a carga e a seleção.\n• O grau de impacto resulta da uniformidade da operação e do fator de aceleração de massa (maf = inércia externa reduzida ao motor ÷ inércia do motor), e vale sempre o maior dos dois. Operação uniforme com maf até 0,25 é A; não uniforme, até 3, é B; intensamente não uniforme, até 10, é C.\n• O catálogo recomenda consultar a NORD quando dois ou mais pontos se aplicam, entre eles disposição vertical, rotação de acionamento acima de 1500 rpm e temperatura ambiente acima de 40 °C.\n\nSe o redutor já falhou por sobrecarga, qual dessas variáveis foi subestimada na especificação? A HTECH também avalia a possibilidade de reparo antes de trocar.\n\nFonte: catálogo NORD G1000 IE3, págs. A16 a A18. NORD Drivesystems, marca representada pela HTECH.\n\n#manutencaoindustrial #motorredutor #engenhariadeautomacao #confiabilidade"
+  },
+  "midia": [
+    "k7-01.jpg",
+    "k7-02.jpg",
+    "k7-03.jpg",
+    "k7-04.jpg",
+    "k7-05.jpg",
+    "k7-06.jpg",
+    "k7-07.jpg"
+  ]
+}

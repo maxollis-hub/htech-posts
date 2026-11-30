@@ -1,0 +1,20 @@
+{
+  "id": "K1P",
+  "titulo": "Fonte e conexão para o seu painel",
+  "quando": "2026-12-01T12:30:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "legendas": {
+    "linkedin": "Fonte e conexão para painel: o que o catálogo da Delma cobre.\n\nFontes de alimentação Delta:\n• Lyte II, monofásica para trilho DIN (90 a 264 Vac): 120 W, 240 W e 480 W, saída de 24 Vdc.\n• Force-GT trifásica (320 a 575 Vac): de 120 W a 960 W, saída de 24 Vdc.\n• PMT, para fixação em painel: de 35 W a 350 W.\n• Módulos de redundância, buffer e DC-UPS (nobreak) da linha CliQ DIN Rail.\n\nConectores Weidmüller:\n• RockStar, para aplicações pesadas, com sinal, energia e dados em um único conector modular.\n• Ethernet industrial, em IP20 ou IP67.\n• PushPull de potência, em IP67/IP69K.\n\nA HTECH levanta a sua necessidade e encaminha a compra. Para começar, três dados: tensão de entrada, corrente da carga e o tipo de conector que o painel pede.\n\nFonte: catálogo Delma 2026. Delma Automação é marca representada pela HTECH.\n\n#automacaoindustrial #paineleletrico #manutencaoindustrial #engenhariadeautomacao"
+  },
+  "midia": [
+    "k1-01.jpg",
+    "k1-02.jpg",
+    "k1-03.jpg",
+    "k1-04.jpg",
+    "k1-05.jpg",
+    "k1-06.jpg",
+    "k1-07.jpg"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "K2P",
+  "titulo": "O catálogo do cilindro já fala do ar",
+  "quando": "2026-12-03T12:30:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "legendas": {
+    "linkedin": "O catálogo do cilindro já diz o que ele espera do ar.\n\nNa série P1F (ISO 15552), o catálogo indica, para a melhor vida útil do cilindro:\n• ar comprimido conforme a ISO 8573-1:2010, classes 3.4.3;\n• pressão de trabalho de 1 a 10 bar;\n• temperatura de −30 a +80 °C com vedação padrão, ou de −10 a +150 °C com vedação FKM;\n• lubrificação adicional normalmente desnecessária; se for aplicada, mantida em regime contínuo por lubrificador de linha.\n\nOs catálogos OIL-X tratam o ar em etapas: separador de água e líquidos (WS), coalescente e de partículas secas (AO e AA) e vapor de óleo no ponto de uso (ACS).\n\nQuando o cilindro falha de novo, qual dessas condições a rede realmente cumpre?\n\nFonte: catálogo Parker 1020 BR (série P1F) e catálogos OIL-X. Linha pneumática, marca representada pela HTECH.\n\n#manutencaoindustrial #arcomprimido #pneumatica #engenhariadeprocesso"
+  },
+  "midia": [
+    "k2-01.jpg",
+    "k2-02.jpg",
+    "k2-03.jpg",
+    "k2-04.jpg",
+    "k2-05.jpg",
+    "k2-06.jpg",
+    "k2-07.jpg"
+  ]
+}
