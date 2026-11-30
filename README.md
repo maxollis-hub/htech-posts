@@ -71,6 +71,13 @@ python3 preparar.py --push     # só depois que estiver limpo
 Um resumo do que foi agendado, com data, hora e canais. **Janela de 24 h para
 vetar** — decisão dele em 26/08. Silêncio significa aprovado.
 
+### 4b. Drive (automático, regra do Max de 22/11/2026)
+`preparar.py --push` já chama `sincronizar_drive.py` no fim. Ele copia cada peça para
+`G:\Meu Drive\HTECH\Marketing\DIVULGAÇÃO NAS REDES\2026\HTECH_2026\<mês><aa>\`, uma pasta por
+peça e por tipo (`AAAA-MM-DD_DIA_<COD>-<slug>` para carrossel, `..._<COD>-reel-<slug>` para reel), com
+`_COMO-POSTAR.md`. Idempotente; nunca apaga. Manual: `python sincronizar_drive.py [--pasta criacoes/...]
+[--desde AAAA-MM-DD] [--dry-run]`.
+
 ### 5. Conferir depois
 - Fila: os arquivos saem de `fila/agendados/` e aparecem em `fila/publicados/`
   com o resultado de cada canal.

@@ -276,6 +276,22 @@ def main():
 
     if "--push" in sys.argv:
         enviar()
+        sincronizar_drive()
+
+
+def sincronizar_drive():
+    """Regra do Max (22/11/2026): todo material de divulgação vai SEMPRE para o Drive, por data e tipo.
+    Roda depois de cada envio da fila. Falha aqui nunca derruba o envio (a fila já foi)."""
+    script = RAIZ / "sincronizar_drive.py"
+    if not script.exists():
+        return
+    print("\nsincronizando material de divulgação com o Drive ...")
+    r = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")
+    print(r.stdout.strip()[-1500:] if r.stdout else "")
+    if r.returncode:
+        print(f"AVISO: sincronização com o Drive não concluída (código {r.returncode}). "
+              f"Rode: python automacao/sincronizar_drive.py\n{r.stderr.strip()[-500:]}")
 
 
 if __name__ == "__main__":

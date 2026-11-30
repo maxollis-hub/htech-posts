@@ -1,0 +1,23 @@
+{
+  "id": "K1",
+  "titulo": "Fonte e conexão para o seu painel",
+  "quando": "2026-12-01T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "legendas": {
+    "instagram": "Fonte e conexão para o seu painel ⚙️\n\nA HTECH leva ao painel as fontes de alimentação Delta e os conectores Weidmüller do catálogo Delma 2026:\n\n• Lyte II: fonte monofásica para trilho DIN, de 90 a 264 Vac, em 120 W, 240 W e 480 W, com saída de 24 Vdc.\n• Force-GT trifásica: de 320 a 575 Vac, de 120 W a 960 W, também com saída de 24 Vdc.\n• PMT: fixação em painel, de 35 W a 350 W.\n• Módulos de redundância, buffer e DC-UPS (nobreak) da linha CliQ DIN Rail.\n• Conectores Weidmüller: RockStar, Ethernet industrial (IP20 ou IP67) e PushPull de potência (IP67/IP69K).\n\nA HTECH levanta a sua necessidade e encaminha a compra. Manda a tensão de entrada, a corrente da carga e o tipo de conector que o painel pede, no direct ou pelo link na bio.\n\n📌 Dados do catálogo Delma 2026, págs. 18 e 42 a 54. Delma Automação, marca representada pela HTECH.\n\n#htechmotionsolutions #solucoesindustriais #paineleletrico #automacaoindustrial #juizdefora",
+    "linkedin": "Fonte e conexão para painel: o que o catálogo da Delma cobre.\n\nFontes de alimentação Delta:\n• Lyte II, monofásica para trilho DIN (90 a 264 Vac): 120 W, 240 W e 480 W, saída de 24 Vdc.\n• Force-GT trifásica (320 a 575 Vac): de 120 W a 960 W, saída de 24 Vdc.\n• PMT, para fixação em painel: de 35 W a 350 W.\n• Módulos de redundância, buffer e DC-UPS (nobreak) da linha CliQ DIN Rail.\n\nConectores Weidmüller:\n• RockStar, para aplicações pesadas, com sinal, energia e dados em um único conector modular.\n• Ethernet industrial, em IP20 ou IP67.\n• PushPull de potência, em IP67/IP69K.\n\nA HTECH levanta a sua necessidade e encaminha a compra. Para começar, três dados: tensão de entrada, corrente da carga e o tipo de conector que o painel pede.\n\nFonte: catálogo Delma 2026. Delma Automação é marca representada pela HTECH.\n\n#automacaoindustrial #paineleletrico #manutencaoindustrial #engenhariadeautomacao"
+  },
+  "midia": [
+    "k1-01.jpg",
+    "k1-02.jpg",
+    "k1-03.jpg",
+    "k1-04.jpg",
+    "k1-05.jpg",
+    "k1-06.jpg",
+    "k1-07.jpg"
+  ]
+}
