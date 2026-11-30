@@ -129,3 +129,21 @@ peça e por tipo (`AAAA-MM-DD_DIA_<COD>-<slug>` para carrossel, `..._<COD>-reel-
    foi mesmo enviado no push.
 4. Erro em `linkedin_pagina` → a aprovação ainda não saiu. Tirar esse destino da
    fila e publicar à mão.
+
+---
+
+## Reels e vídeos (desde 30/11/2026)
+
+O robô publica reel no Instagram (aba Reels e feed), Facebook (Reel) e LinkedIn (vídeo no perfil), com o
+**rótulo de conteúdo de IA** no Instagram e no Facebook quando `"ia": true` (o LinkedIn não tem esse campo).
+Continuam manuais: **story** (a API não põe o adesivo de link), página do LinkedIn e primeiro comentário.
+
+```bash
+cd automacao
+python fila_reel.py AV03 2027-01-06T08:30:00 --ia   # lê o vídeo final aprovado no Drive
+python preparar.py                                  # confere (3 a 90 s, H.264/AAC, 9:16, < 95 MB)
+python preparar.py --push
+```
+Só entra peça aprovada em `revisao-status.json`. Para testar sem publicar:
+`python fila_reel.py AV03 --ensaio --ia`, `preparar.py --push` e
+`gh workflow run ensaio-reel.yml -R maxollis-hub/htech-posts -f peca=AV03.json`.

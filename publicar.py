@@ -22,6 +22,7 @@ Credenciais, via variaveis de ambiente (GitHub Secrets):
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -199,6 +200,15 @@ def li_versao():
     raise RuntimeError("nenhuma versao da API do LinkedIn foi aceita — conferir os produtos do app")
 
 
+def li_texto(texto):
+    """Formato "little text" do LinkedIn: caractere reservado sem barra pode cortar a legenda.
+
+    Escapa todos os reservados da documentacao; o "#" de hashtag (seguido de letra ou numero) fica.
+    """
+    texto = re.sub(r"([\\|{}@\[\]()<>*_~])", r"\\\1", texto)
+    return re.sub(r"#(?!\w)", r"\\#", texto)
+
+
 def _li_headers():
     return {"Authorization": f"Bearer {env('LI_TOKEN')}",
             "X-Restli-Protocol-Version": "2.0.0",
@@ -233,7 +243,7 @@ def publicar_linkedin(post, owner_urn):
 
     corpo = {
         "author": owner_urn,
-        "commentary": texto,
+        "commentary": li_texto(texto),
         "visibility": "PUBLIC",
         "distribution": {"feedDistribution": "MAIN_FEED",
                          "targetEntities": [], "thirdPartyDistributionChannels": []},
@@ -385,7 +395,7 @@ def publicar_linkedin_video(post, owner_urn, publicar=True):
 
     corpo = {
         "author": owner_urn,
-        "commentary": post["legendas"]["linkedin"],
+        "commentary": li_texto(post["legendas"]["linkedin"]),
         "visibility": "PUBLIC",
         "distribution": {"feedDistribution": "MAIN_FEED",
                          "targetEntities": [], "thirdPartyDistributionChannels": []},
