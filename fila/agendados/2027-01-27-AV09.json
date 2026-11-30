@@ -1,0 +1,20 @@
+{
+  "id": "AV09",
+  "tipo": "reel",
+  "titulo": "Cilindro lento: comece pelo ar",
+  "quando": "2027-01-27T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Cilindro com falha? Pressão no ponto de uso, filtragem, água e vazamentos vêm antes da troca. Fale com a HTECH (link na bio).\nMúsica: Upbeat Corporate, AtlasAudio (Pixabay).\n#htechmotionsolutions #solucoesindustriais",
+    "linkedin": "Cilindro com falha? Pressão no ponto de uso, filtragem, água e vazamentos vêm antes da troca. Fale com a HTECH (link na bio).\nMúsica: Upbeat Corporate, AtlasAudio (Pixabay).\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "av09-reel.mp4"
+  ],
+  "capa": "av09-capa.jpg"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "AV03",
+  "tipo": "reel",
+  "titulo": "A mesma peça queimando de novo",
+  "quando": "2027-01-06T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Peça que repete a falha pede investigação: carga, ciclo, ambiente e instalação.\nMande a foto da etiqueta no WhatsApp (link na bio).\nMúsica: Upbeat Corporate, AtlasAudio (Pixabay).\n#htechmotionsolutions #solucoesindustriais",
+    "linkedin": "Peça que repete a falha pede investigação: carga, ciclo, ambiente e instalação.\nMande a foto da etiqueta no WhatsApp (link na bio).\nMúsica: Upbeat Corporate, AtlasAudio (Pixabay).\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "av03-reel.mp4"
+  ],
+  "capa": "av03-capa.jpg"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "KS8-story",
+  "tipo": "story",
+  "titulo": "Story KS8",
+  "quando": "2026-12-25T09:00:00",
+  "destinos": [
+    "instagram"
+  ],
+  "ia": true,
+  "legendas": {},
+  "midia": [
+    "ks8-story.jpg"
+  ]
+}

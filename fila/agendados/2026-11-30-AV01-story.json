@@ -1,0 +1,14 @@
+{
+  "id": "AV01-story",
+  "tipo": "story",
+  "titulo": "Story AV01",
+  "quando": "2026-11-30T14:00:00",
+  "destinos": [
+    "instagram"
+  ],
+  "ia": true,
+  "legendas": {},
+  "midia": [
+    "av01-story.mp4"
+  ]
+}

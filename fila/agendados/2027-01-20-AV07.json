@@ -1,0 +1,20 @@
+{
+  "id": "AV07",
+  "tipo": "reel",
+  "titulo": "Redutor: reparar, trocar ou respecificar",
+  "quando": "2027-01-20T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Antes de decidir sobre o redutor: estado interno, óleo, alinhamento e carga atual. Mande a foto da placa no WhatsApp (link na bio).\nMúsica: Upbeat Corporate, AtlasAudio (Pixabay).\n#htechmotionsolutions #solucoesindustriais",
+    "linkedin": "Antes de decidir sobre o redutor: estado interno, óleo, alinhamento e carga atual. Mande a foto da placa no WhatsApp (link na bio).\nMúsica: Upbeat Corporate, AtlasAudio (Pixabay).\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "av07-reel.mp4"
+  ],
+  "capa": "av07-capa.jpg"
+}

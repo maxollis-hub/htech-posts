@@ -1,0 +1,20 @@
+{
+  "id": "AV02",
+  "tipo": "reel",
+  "titulo": "Feliz Natal da HTECH",
+  "quando": "2026-12-24T11:00:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Feliz Natal!\nObrigado a cada cliente, parceiro e profissional da manutenção que confiou na HTECH neste ano.\nBoas festas, muita saúde e um excelente recomeço.\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais\n\nSem link. No dia 24 o robô publica o carrossel K8 às 08:30: poste este vídeo em outro horário da manhã.",
+    "linkedin": "Feliz Natal!\nObrigado a cada cliente, parceiro e profissional da manutenção que confiou na HTECH neste ano.\nBoas festas, muita saúde e um excelente recomeço.\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais\n\nSem link. No dia 24 o robô publica o carrossel K8 às 08:30: poste este vídeo em outro horário da manhã."
+  },
+  "midia": [
+    "av02-reel.mp4"
+  ],
+  "capa": "av02-capa.jpg"
+}

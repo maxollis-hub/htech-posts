@@ -1,0 +1,14 @@
+{
+  "id": "AV05-story",
+  "tipo": "story",
+  "titulo": "Story AV05",
+  "quando": "2027-01-13T12:00:00",
+  "destinos": [
+    "instagram"
+  ],
+  "ia": true,
+  "legendas": {},
+  "midia": [
+    "av05-story.mp4"
+  ]
+}

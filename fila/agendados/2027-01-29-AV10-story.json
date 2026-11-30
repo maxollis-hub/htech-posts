@@ -1,0 +1,14 @@
+{
+  "id": "AV10-story",
+  "tipo": "story",
+  "titulo": "Story AV10",
+  "quando": "2027-01-29T12:00:00",
+  "destinos": [
+    "instagram"
+  ],
+  "ia": true,
+  "legendas": {},
+  "midia": [
+    "av10-story.mp4"
+  ]
+}

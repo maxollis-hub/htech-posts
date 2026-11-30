@@ -1,0 +1,20 @@
+{
+  "id": "AV06",
+  "tipo": "reel",
+  "titulo": "Linha Kollmorgen",
+  "quando": "2027-01-15T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Linha Kollmorgen para movimento: servomotores, servodrives, motores de passo e controle. A HTECH atende e fornece. Mande o modelo ou a aplicação no WhatsApp (link na bio).\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais",
+    "linkedin": "Linha Kollmorgen para movimento: servomotores, servodrives, motores de passo e controle. A HTECH atende e fornece. Mande o modelo ou a aplicação no WhatsApp (link na bio).\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "av06-reel.mp4"
+  ],
+  "capa": "av06-capa.jpg"
+}
