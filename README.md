@@ -152,3 +152,8 @@ Só entra peça aprovada em `revisao-status.json`. Para testar sem publicar:
 `python fila_reel.py AV03 2027-01-06T12:00:00 --story --ia` (vídeo `AV03-story.mp4`) ou `KS4 ... --story --ia`
 (`KS4_tela1.jpg`). Só Instagram. **A API não aceita adesivos**: story com enquete, caixa de perguntas ou adesivo
 de link continua manual.
+
+### LinkedIn pessoal do Max (desde 30/11/2026)
+Destino `linkedin_pessoal` (secret `LI_TOKEN_PESSOAL`). Cada carrossel ou reel sai no perfil da HTECH e, **4 h depois**,
+no pessoal (peça `<COD>P`). Ordem ao enfileirar: `preparar.py` → `fila_pessoal.py` → `preparar.py --push`.
+Stories não. Se cancelar ou mudar a data de uma peça, fazer o mesmo com a cópia `<COD>P`.

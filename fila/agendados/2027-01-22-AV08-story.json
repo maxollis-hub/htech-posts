@@ -1,0 +1,14 @@
+{
+  "id": "AV08-story",
+  "tipo": "story",
+  "titulo": "Story AV08",
+  "quando": "2027-01-22T12:00:00",
+  "destinos": [
+    "instagram"
+  ],
+  "ia": true,
+  "legendas": {},
+  "midia": [
+    "av08-story.mp4"
+  ]
+}

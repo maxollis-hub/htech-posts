@@ -1,0 +1,20 @@
+{
+  "id": "AV08",
+  "tipo": "reel",
+  "titulo": "Linha NORD: sistema modular",
+  "quando": "2027-01-22T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "NORD: motorredutores, redutores, motores e inversores em sistema modular. A HTECH, representante comercial na Zona da Mata, atende e fornece. Mande a placa ou a aplicação no WhatsApp (link na bio).\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais",
+    "linkedin": "NORD: motorredutores, redutores, motores e inversores em sistema modular. A HTECH, representante comercial na Zona da Mata, atende e fornece. Mande a placa ou a aplicação no WhatsApp (link na bio).\nMúsica: Corporate Process, The_Mountain (Pixabay).\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "av08-reel.mp4"
+  ],
+  "capa": "av08-capa.jpg"
+}
