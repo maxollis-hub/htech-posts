@@ -22,6 +22,16 @@ def get(caminho, versao=None):
     return r
 
 
+print("--- outras consultas (so leitura)")
+for caminho, versao in (("/v2/organizationalEntityAcls?q=roleAssignee", None), ("/v2/me", None),
+                        ("/rest/me", "202611"), ("/v2/organizations?q=vanityName&vanityName=htech-motion-solutions", None),
+                        ("/rest/organizations?q=vanityName&vanityName=htech-motion-solutions", "202611"),
+                        ("/rest/organizationAcls?q=roleAssignee", "202506"), ("/rest/organizationAcls?q=roleAssignee", "202511")):
+    get(caminho, versao)
+r = requests.get(LI + "/rest/organizationAcls?q=roleAssignee", headers={"Authorization": f"Bearer {tok}", "LinkedIn-Version": "202611", "X-Restli-Protocol-Version": "2.0.0"}, timeout=30)
+print("cabecalhos:", {k: v for k, v in r.headers.items() if k.lower() in ("www-authenticate", "x-li-uuid", "x-restli-error-response", "x-li-fabric")})
+print("---")
+
 orgs = []
 for caminho, versao in (("/rest/organizationAcls?q=roleAssignee", "202611"),
                         ("/rest/organizationAcls?q=roleAssignee", "202610"),
