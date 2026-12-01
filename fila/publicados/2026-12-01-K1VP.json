@@ -12,5 +12,14 @@
     "k1v-reel.mp4"
   ],
   "tipo": "reel",
-  "capa": "k1v-capa.jpg"
+  "capa": "k1v-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-01T16:05:42.512892-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7533607345684111362"
+      }
+    }
+  }
 }
