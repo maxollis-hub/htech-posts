@@ -16,5 +16,23 @@
   "midia": [
     "k1v-reel.mp4"
   ],
-  "capa": "k1v-capa.jpg"
+  "capa": "k1v-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-01T12:05:37.432138-03:00",
+    "destinos": {
+      "instagram": {
+        "ok": true,
+        "id": "18128804422720723",
+        "permalink": null
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1691653246022617"
+      },
+      "linkedin_perfil": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7533548476819890176"
+      }
+    }
+  }
 }
