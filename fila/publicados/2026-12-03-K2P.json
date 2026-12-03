@@ -16,5 +16,14 @@
     "k2-05.jpg",
     "k2-06.jpg",
     "k2-07.jpg"
-  ]
+  ],
+  "resultado": {
+    "publicado_em": "2026-12-03T12:35:45.551776-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7534279272589447170"
+      }
+    }
+  }
 }
