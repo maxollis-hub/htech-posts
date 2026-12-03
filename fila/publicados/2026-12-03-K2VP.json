@@ -12,5 +12,14 @@
     "k2v-reel.mp4"
   ],
   "tipo": "reel",
-  "capa": "k2v-capa.jpg"
+  "capa": "k2v-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-03T16:05:47.938385-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7534332134879027200"
+      }
+    }
+  }
 }
