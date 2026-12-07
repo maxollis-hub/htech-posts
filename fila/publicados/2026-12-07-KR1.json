@@ -16,5 +16,23 @@
   "midia": [
     "kr1-reel.mp4"
   ],
-  "capa": "kr1-capa.jpg"
+  "capa": "kr1-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-07T08:32:05.672073-03:00",
+    "destinos": {
+      "instagram": {
+        "ok": true,
+        "id": "18494040262114093",
+        "permalink": null
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1456430802767017"
+      },
+      "linkedin_perfil": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7535669188862906368"
+      }
+    }
+  }
 }
