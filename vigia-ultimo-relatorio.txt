@@ -1,6 +1,29 @@
 *HTECH — vigia da publicacao*
-07/12/2026 20:59
+07/12/2026 21:03
 
 Tudo em ordem: nada vencido na fila.
 
+*Publicado nos ultimos 7 dias:* 10
+- K1 · 01/12 08:35 · instagram, facebook, linkedin_perfil
+- K1P · 01/12 12:35 · linkedin_pessoal
+- K1V · 01/12 12:05 · instagram, facebook, linkedin_perfil
+- K1VP · 01/12 16:05 · linkedin_pessoal
+- K2 · 03/12 08:35 · instagram, facebook, linkedin_perfil
+- K2P · 03/12 12:35 · linkedin_pessoal
+- K2V · 03/12 12:05 · instagram, facebook, linkedin_perfil
+- K2VP · 03/12 16:05 · linkedin_pessoal
+- KR1 · 07/12 08:32 · instagram, facebook, linkedin_perfil
+- KR1P · 07/12 12:35 · linkedin_pessoal
+
+*Na fila:* 44
+- K3 · 08/12 08:30 · instagram, facebook, linkedin_perfil
+- K3P · 08/12 12:30 · linkedin_pessoal
+- K4 · 10/12 08:30 · instagram, facebook, linkedin_perfil
+- K4P · 10/12 12:30 · linkedin_pessoal
+- KS4-story · 11/12 08:30 · instagram
+- KR2 · 14/12 08:30 · instagram, facebook, linkedin_perfil
+
+Lembrete: stories, reels e a pagina do LinkedIn continuam manuais.
 Ultimas execucoes do robo: 2026-12-07 23:46 success, 2026-12-07 15:35 success, 2026-12-07 11:35 success, 2026-12-07 11:31 success, 2026-12-05 01:44 success
+
+Aviso no WhatsApp: ENTREGUE — template 'aviso_publicacao' aceito · texto livre tambem enviado (chega se a janela estiver aberta)
