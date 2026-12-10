@@ -1,0 +1,17 @@
+{
+  "id": "L5VP",
+  "tipo": "reel",
+  "titulo": "Redutor: o que a placa informa",
+  "quando": "2027-01-19T16:00:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "ia": true,
+  "legendas": {
+    "linkedin": "Antes de pedir peça, reparo ou outro redutor igual, leia a placa.\n\nCinco informações para anotar:\n• a designação completa do tipo (família, tamanho e, no motorredutor, o motor acoplado);\n• a relação de redução e as rotações de entrada e de saída;\n• a posição de montagem: o volume de óleo e a posição dos bujões de nível, respiro e dreno dependem dela, e mudar a posição depois exige corrigir o volume de óleo;\n• o tipo e a viscosidade do óleo: a marca pode mudar, o tipo e a viscosidade pedem consulta ao fabricante;\n• o número de série, que identifica o equipamento perante o fabricante.\n\nA placa mostra o que saiu de fábrica. Carga, ciclo, alinhamento e ambiente de hoje não estão nela. É o cruzamento da placa com a aplicação que ajuda a decidir entre reparar, trocar ou respecificar.\n\nO que mais você anota da placa quando um redutor chega para reparo?\n\n#htechmotionsolutions #solucoesindustriais #redutor"
+  },
+  "midia": [
+    "l5v-reel.mp4"
+  ],
+  "capa": "l5v-capa.jpg"
+}
