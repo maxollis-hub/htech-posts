@@ -1,0 +1,25 @@
+{
+  "id": "L3",
+  "titulo": "Servo: o que levantar antes do dimensionamento",
+  "quando": "2027-01-12T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Vai dimensionar um servo? ⚙️\n\nServo dimensionado só pelo pico pode esquentar no chão de fábrica. Cinco dados para levantar antes de escolher motor e drive:\n\n1️⃣ O ciclo completo de movimento\n2️⃣ A carga como o motor a enxerga (massa e inércia)\n3️⃣ Torque de pico e torque eficaz\n4️⃣ Como o movimento chega à carga (transmissão e precisão)\n5️⃣ Onde o conjunto vai trabalhar (ambiente e alimentação)\n\nManda a etiqueta do motor e descreve o movimento no WhatsApp (link na bio). A HTECH cruza o levantamento com a aplicação e diz onde o dimensionamento aperta.\n\n🖼️ Imagens ilustrativas, feitas com inteligência artificial.\n\n#htechmotionsolutions #solucoesindustriais #servomotor #automacaoindustrial",
+    "linkedin": "Servo dimensionado só pelo pico pode esquentar no chão de fábrica.\n\nCinco dados para levantar antes de escolher motor e drive:\n1. O ciclo completo de movimento: curso, tempo, aceleração, velocidade, desaceleração e pausa.\n2. A carga como o motor a enxerga: massa e inércia refletidas no eixo, depois da transmissão; carga vertical costuma pedir freio.\n3. Torque de pico e torque eficaz: o pico dimensiona a aceleração, o eficaz define o aquecimento.\n4. Como o movimento chega à carga: redutor, fuso, correia ou cremalheira, com relação, rendimento e folga; mais a precisão exigida.\n5. Onde o conjunto vai trabalhar: temperatura, ventilação, poeira, lavagem e a tensão da rede.\n\nA HTECH cruza o levantamento com a aplicação, diz onde o dimensionamento aperta e o que ainda falta levantar.\n\nQual desses cinco dados costuma faltar na hora de dimensionar?\n\n#htechmotionsolutions #solucoesindustriais #automacaoindustrial"
+  },
+  "midia": [
+    "l3-01.jpg",
+    "l3-02.jpg",
+    "l3-03.jpg",
+    "l3-04.jpg",
+    "l3-05.jpg",
+    "l3-06.jpg",
+    "l3-07.jpg",
+    "l3-08.jpg"
+  ]
+}
