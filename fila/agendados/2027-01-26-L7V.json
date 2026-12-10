@@ -1,0 +1,20 @@
+{
+  "id": "L7V",
+  "tipo": "reel",
+  "titulo": "O caminho do ar, do compressor ao cilindro",
+  "quando": "2027-01-26T12:00:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Cilindro lento quase nunca é só o cilindro 💨\n\nO ar passa por seis pontos até chegar nele:\n1️⃣ compressor e secagem\n2️⃣ rede\n3️⃣ filtragem\n4️⃣ pressão no ponto de uso\n5️⃣ válvula e conexões\n6️⃣ o próprio cilindro\n\nEm cada ponto há uma coisa para olhar antes de trocar a peça. O copo do filtro cheio, por exemplo, não filtra: o catálogo manda drenar o condensado constantemente.\n\nManda a foto do conjunto no WhatsApp (link na bio) e conta o sintoma.\n\n🖼️ Imagens ilustrativas, feitas com inteligência artificial. Roteiro geral de diagnóstico: cada instalação tem as suas particularidades.\n\n#htechmotionsolutions #solucoesindustriais #arcomprimido #pneumatica",
+    "linkedin": "Cilindro lento quase nunca é só o cilindro.\n\nO ar comprimido passa por seis pontos até chegar nele, e em cada um há uma coisa para olhar antes de trocar a peça:\n• Compressor e secagem: o secador está ligado e o dreno do reservatório, funcionando?\n• Rede: a pressão no início e no fim do ramal. Vazamento, trecho estreito e curva em excesso tiram pressão no caminho.\n• Filtragem: o catálogo manda drenar constantemente o condensado e instalar o filtro na vertical, com o copo para baixo. Copo cheio não filtra.\n• Pressão no ponto de uso: meça com a máquina em ciclo, depois do regulador.\n• Válvula e conexões: mangueira dobrada ou estreita, vazamento na conexão e escape obstruído.\n• Cilindro: só depois dos cinco pontos anteriores. Há cilindros fornecidos pré-lubrificados, em que lubrificação adicional normalmente não é necessária.\n\nRoteiro geral de diagnóstico: cada instalação tem as suas particularidades.\n\nQual desses pontos você costuma conferir por último?\n\n#htechmotionsolutions #solucoesindustriais #arcomprimido"
+  },
+  "midia": [
+    "l7v-reel.mp4"
+  ],
+  "capa": "l7v-capa.jpg"
+}
