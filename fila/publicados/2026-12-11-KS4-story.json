@@ -1,0 +1,24 @@
+{
+  "id": "KS4-story",
+  "tipo": "story",
+  "titulo": "Story KS4",
+  "quando": "2026-12-11T08:30:00",
+  "destinos": [
+    "instagram"
+  ],
+  "ia": true,
+  "legendas": {},
+  "midia": [
+    "ks4-story.jpg"
+  ],
+  "resultado": {
+    "publicado_em": "2026-12-11T15:11:52.735675-03:00",
+    "destinos": {
+      "instagram": {
+        "ok": true,
+        "id": "18117903425614557",
+        "permalink": null
+      }
+    }
+  }
+}
