@@ -1,7 +1,7 @@
-== diagnostico LinkedIn — 2026-11-30 16:10:47 UTC ==
+== diagnostico LinkedIn — 2026-12-15 19:00:57 UTC ==
 
-[userinfo] 200 :: {"name":"HTECH MOTION SOLUTIONS","sub":"ePu1VoQDc-","locale":{"country":"BR","language":"pt"},"given_name":"HTECH MOTION","family_name":"SOLUTIONS","picture":"https://media.licdn.com/dms/image/v2/D4D03AQHQ5Q97Mskbsw/profile-displayphoto-scale_200_200/B4DZrXdMtGIgAY-/0/1764551348103?e=1797465600&v=be
-[urn] urn:li:person:ePu1VoQDc-
+[userinfo] 200 :: {"name":"HTECH MOTION SOLUTIONS","sub":"973pr4gwdS","locale":{"country":"BR","language":"pt"},"given_name":"HTECH MOTION","family_name":"SOLUTIONS","picture":"https://media.licdn.com/dms/image/v2/D4D03AQHQ5Q97Mskbsw/profile-displayphoto-scale_200_200/B4DZrXdMtGIgAY-/0/1764551348103?e=1798675200&v=be
+[urn] urn:li:person:973pr4gwdS
 
 -- /rest/images?action=initializeUpload --
   v202509: 426 :: {"status":426,"code":"NONEXISTENT_VERSION","message":"Requested version 20250901 is not active"}
@@ -18,7 +18,7 @@
   v202401: 426 :: {"status":426,"code":"NONEXISTENT_VERSION","message":"Requested version 20240101 is not active"}
 
 -- /v2/assets?action=registerUpload (caminho antigo) --
-  200 :: {"value":{"mediaArtifact":"urn:li:digitalmediaMediaArtifact:(urn:li:digitalmediaAsset:D4D22AQFt_8XWydtcnQ,urn:li:digitalmediaMediaArtifactClass:uploaded-image)","uploadMechanism":{"com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest":{"uploadUrl":"https://www.linkedin.com/dms-uploads/sp/v2/D4D22AQFt_8XWydtcnQ/uploaded-image/B4DaItOS4_HIAA-/0?ca=vector_feedshare&cn=uploads&iri=B01-77&sync=0&v=beta&ut=3_qc0JLDqGMIw1","headers":{"media-type-family":"STILLIMAGE"}}},"asset":"urn:li:digitalmedi
+  200 :: {"value":{"mediaArtifact":"urn:li:digitalmediaMediaArtifact:(urn:li:digitalmediaAsset:D4D22AQFC05FySJ9tRQ,urn:li:digitalmediaMediaArtifactClass:uploaded-image)","uploadMechanism":{"com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest":{"uploadUrl":"https://www.linkedin.com/dms-uploads/sp/v2/D4D22AQFC05FySJ9tRQ/uploaded-image/B4DaJ7FFVCJcAE-/0?ca=vector_feedshare&cn=uploads&iri=B01-77&sync=0&v=beta&ut=30l71qc1uQ5YA1","headers":{"media-type-family":"STILLIMAGE"}}},"asset":"urn:li:digitalmedi
 
 -- /v2/ugcPosts (so checa se responde, nao cria nada) --
   400 :: {"status":400,"code":"ILLEGAL_ARGUMENT","message":"Invalid query parameters passed to request"}
