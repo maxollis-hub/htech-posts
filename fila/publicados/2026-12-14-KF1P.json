@@ -12,5 +12,14 @@
   },
   "midia": [
     "kf1-feed.jpg"
-  ]
+  ],
+  "resultado": {
+    "publicado_em": "2026-12-15T09:06:18.031371-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:share:7538575170861428736"
+      }
+    }
+  }
 }
