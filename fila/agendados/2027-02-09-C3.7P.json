@@ -1,0 +1,21 @@
+{
+  "id": "C3.7P",
+  "titulo": "Vazamento de ar comprimido: meça com a fábrica parada",
+  "quando": "2027-02-09T12:30:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "ia": true,
+  "legendas": {
+    "linkedin": "Quanto do ar que o seu compressor produz está saindo pelos vazamentos?\n\nSegundo o Departamento de Energia dos EUA, numa planta sem manutenção bem feita, cerca de 20% da capacidade (pode chegar a 20-30%). Com detecção e reparo proativos, menos de 10%.\n\nO custo não aparece só na energia: a pressão da rede cai, o compressor parte mais vezes e aumentam a manutenção e a parada não programada.\n\nO teste, com a fábrica parada:\n1. Desligue ou isole todos os consumidores de ar.\n2. Meça o tempo em carga (T) e em alívio (t), várias vezes.\n3. Vazamento (%) = T × 100 ÷ (T + t).\n4. Acima de 10%, há o que melhorar. Repita todo trimestre.\n\n(Vale para compressor com controle de partida/parada.)\n\nQual é o índice da sua planta hoje?\n\nFonte: U.S. DOE, Improving Compressed Air System Performance, Fact Sheet #7 (2026).\n\n#htechmotionsolutions #solucoesindustriais #arcomprimido"
+  },
+  "midia": [
+    "c3-7-01.jpg",
+    "c3-7-02.jpg",
+    "c3-7-03.jpg",
+    "c3-7-04.jpg",
+    "c3-7-05.jpg",
+    "c3-7-06.jpg",
+    "c3-7-07.jpg"
+  ]
+}
