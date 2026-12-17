@@ -1,0 +1,23 @@
+{
+  "id": "C7.7",
+  "titulo": "Antes de pedir: o que levantar para pedir um componente",
+  "quando": "2027-02-23T08:30:00",
+  "destinos": [
+    "instagram",
+    "facebook",
+    "linkedin_perfil"
+  ],
+  "ia": true,
+  "legendas": {
+    "instagram": "Antes de pedir um componente, junte os dados. 📋\n\n✔ foto da etiqueta ou placa\n✔ código completo\n✔ montagem, conexões e alimentação\n✔ função, carga, ciclo e ambiente\n✔ quantidade e se a máquina está parada\n\nFaltou algum? Mande o que você tem no WhatsApp (link na bio): a HTECH diz o que ainda falta.\n\n🖼️ Imagem da capa ilustrativa, feita com inteligência artificial.\n\n#htechmotionsolutions #solucoesindustriais",
+    "linkedin": "Antes de pedir um componente, o que levantar:\n\n- Foto da etiqueta ou placa, inteira e sem reflexo.\n- Código completo, fabricante e série, quando aparecerem.\n- Montagem, fixação, medidas, conexões e alimentação.\n- Função na máquina, carga, ciclo e ambiente de hoje.\n- Quantidade e se a máquina está parada, e desde quando.\n\nSem etiqueta? Foto da peça e das medidas. Mande o que você tem: a HTECH diz o que ainda falta.\n\nQual dado mais costuma faltar na sua planta?\n\n#htechmotionsolutions #solucoesindustriais"
+  },
+  "midia": [
+    "c7-7-01.jpg",
+    "c7-7-02.jpg",
+    "c7-7-03.jpg",
+    "c7-7-04.jpg",
+    "c7-7-05.jpg",
+    "c7-7-06.jpg"
+  ]
+}
