@@ -1,0 +1,19 @@
+{
+  "id": "C5.7P",
+  "titulo": "E agora? Reparar, trocar ou respecificar: como decidir",
+  "quando": "2027-02-16T12:30:00",
+  "destinos": [
+    "linkedin_pessoal"
+  ],
+  "ia": true,
+  "legendas": {
+    "linkedin": "A máquina parou. Reparar, trocar ou respecificar?\n\nTrês perguntas, nesta ordem:\n1. Carga, ciclo ou ambiente mudaram? Se sim, respecificar.\n2. A causa da falha foi encontrada? Se não, investigar antes de decidir.\n3. O reparo compensa, contando o custo da parada? Se sim, reparar. Se não, trocar.\n\nPara decidir, tenha em mãos o sintoma, o histórico, o que mudou e a criticidade da máquina.\n\nA HTECH levanta a causa e diz inclusive quando não compensa reparar.\n\nNa sua planta, quem dá a última palavra entre reparar e trocar?\n\n#htechmotionsolutions #solucoesindustriais #manutencaoindustrial"
+  },
+  "midia": [
+    "c5-7-01.jpg",
+    "c5-7-02.jpg",
+    "c5-7-03.jpg",
+    "c5-7-04.jpg",
+    "c5-7-05.jpg"
+  ]
+}
