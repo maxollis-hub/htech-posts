@@ -19,5 +19,23 @@
     "k7-05.jpg",
     "k7-06.jpg",
     "k7-07.jpg"
-  ]
+  ],
+  "resultado": {
+    "publicado_em": "2026-12-22T08:35:59.816471-03:00",
+    "destinos": {
+      "instagram": {
+        "ok": true,
+        "id": "18002200664833003",
+        "permalink": null
+      },
+      "facebook": {
+        "ok": true,
+        "id": "115714084729335_1225190403795036"
+      },
+      "linkedin_perfil": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7541104571809443840"
+      }
+    }
+  }
 }
