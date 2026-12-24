@@ -16,5 +16,23 @@
   "midia": [
     "av02-reel.mp4"
   ],
-  "capa": "av02-capa.jpg"
+  "capa": "av02-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-24T11:05:57.793866-03:00",
+    "destinos": {
+      "instagram": {
+        "ok": true,
+        "id": "18389023213233912",
+        "permalink": null
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1665273394661839"
+      },
+      "linkedin_perfil": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7541868327011237888"
+      }
+    }
+  }
 }
