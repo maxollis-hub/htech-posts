@@ -12,5 +12,14 @@
     "av02-reel.mp4"
   ],
   "tipo": "reel",
-  "capa": "av02-capa.jpg"
+  "capa": "av02-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-24T15:06:28.787447-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7541927348720467969"
+      }
+    }
+  }
 }
