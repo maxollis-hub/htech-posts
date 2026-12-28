@@ -16,5 +16,23 @@
   "midia": [
     "kr4-reel.mp4"
   ],
-  "capa": "kr4-capa.jpg"
+  "capa": "kr4-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-28T08:36:11.510306-03:00",
+    "destinos": {
+      "instagram": {
+        "ok": true,
+        "id": "17921818089511352",
+        "permalink": null
+      },
+      "facebook": {
+        "ok": true,
+        "id": "1799842437779613"
+      },
+      "linkedin_perfil": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7543280317218861056"
+      }
+    }
+  }
 }
