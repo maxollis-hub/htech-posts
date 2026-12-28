@@ -12,5 +12,14 @@
     "kr4-reel.mp4"
   ],
   "tipo": "reel",
-  "capa": "kr4-capa.jpg"
+  "capa": "kr4-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-28T12:36:06.482546-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7543339055082770432"
+      }
+    }
+  }
 }
