@@ -11,5 +11,14 @@
   },
   "midia": [
     "ks9f-feed.jpg"
-  ]
+  ],
+  "resultado": {
+    "publicado_em": "2026-12-31T13:05:50.388744-03:00",
+    "destinos": {
+      "linkedin_pessoal": {
+        "ok": true,
+        "id": "urn:li:share:7544433659890589696"
+      }
+    }
+  }
 }
