@@ -16,5 +16,23 @@
   "midia": [
     "ks9v-reel.mp4"
   ],
-  "capa": "ks9v-capa.jpg"
+  "capa": "ks9v-capa.jpg",
+  "resultado": {
+    "publicado_em": "2026-12-31T12:05:53.198009-03:00",
+    "destinos": {
+      "instagram": {
+        "ok": true,
+        "id": "18118588670155727",
+        "permalink": null
+      },
+      "facebook": {
+        "ok": true,
+        "id": "2073634753345628"
+      },
+      "linkedin_perfil": {
+        "ok": true,
+        "id": "urn:li:ugcPost:7544420129275674624"
+      }
+    }
+  }
 }
